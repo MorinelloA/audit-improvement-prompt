@@ -154,6 +154,29 @@ resumes owing only what's still unverified. A crashed skeptic doesn't count as a
 that can't get enough real verdicts is marked unverified. The scorecard counts those and says why
 the run stopped. A run that hit its budget never gets called exhaustive.
 
+## Works with the other five
+
+- [UI/UX Audit and Fix](https://github.com/MorinelloA/ui-ux-audit-and-fix-prompt) reviews every
+  screen at phone, tablet and desktop sizes, then fixes the layout.
+- [Zero-Drift Upgrade](https://github.com/MorinelloA/zero-drift-upgrade-prompt) upgrades frameworks
+  one step at a time and checks nothing else changed. It starts from this audit's end-of-life
+  findings and seeds its responses check from the entry-point inventory.
+- [Mutation-Proven Tests](https://github.com/MorinelloA/mutation-proven-tests-prompt) strengthens a
+  test suite and proves it by breaking the code on purpose. It picks modules from this audit's layer
+  map, critical flows, testing findings and coverage report.
+- [Measured Performance](https://github.com/MorinelloA/measured-performance-prompt) makes an app
+  faster without changing what it does, and measures each fix. It picks scenarios from this audit's
+  entry-point inventory and critical flows, and measures its performance findings before fixing any.
+- [Failure Drill](https://github.com/MorinelloA/failure-drill-prompt) breaks an app's database, APIs
+  and queues on purpose, then fixes how it copes. It lists dependencies and scenarios from this
+  audit's entry points and critical flows, and takes its open error-handling findings as the first
+  suspects.
+
+This audit reads none of them. The last four read `audit/`, write nothing into it, and name the
+findings a re-run should close.
+
+All six are described at [tonyt908.com/prompts](https://tonyt908.com/prompts/).
+
 ## License
 
 [MIT](LICENSE)
